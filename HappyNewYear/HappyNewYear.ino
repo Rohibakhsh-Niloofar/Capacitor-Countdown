@@ -34,7 +34,7 @@ void loop()
       display.print(i);
       display.setTextSize(1);
       display.setCursor(0, 0);
-      display.print("Downcount to 2026");
+      display.print("Countdown to 2026");
       display.display();
       delay(1000);
     }
