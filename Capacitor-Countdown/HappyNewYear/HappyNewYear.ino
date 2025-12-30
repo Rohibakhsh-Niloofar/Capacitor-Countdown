@@ -10,6 +10,7 @@
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
 bool buttonPressed = false;
+bool finished = false;
 
 void setup() 
 {
@@ -23,7 +24,7 @@ void setup()
 
 void loop() 
 {
-  if (digitalRead(BUTTON_PIN) == LOW && buttonPressed == false) 
+  if (digitalRead(BUTTON_PIN) == LOW && buttonPressed == false && finished == false) 
   {
     buttonPressed = true;
 
@@ -88,10 +89,20 @@ void loop()
     display.setCursor(20, 25);
     display.println("*2026*");
     display.display();
-    delay(3000);
+    delay(6000);
+
+    display.clearDisplay();
+    display.display();
+
+    finished = true;
   }
 
-  if (digitalRead(BUTTON_PIN) == HIGH) {
+  if (digitalRead(BUTTON_PIN) == HIGH) 
+  {
     buttonPressed = false;
+    if(finished)
+    {
+      finished = false;
+    }
   }
 }
